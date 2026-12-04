@@ -285,6 +285,8 @@ return [
 
 ## How it works
 
+<FrameworkDiagram kind='impulse' />
+
 Every page is a page object:
 
 ```json

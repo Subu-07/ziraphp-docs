@@ -3,6 +3,10 @@
 Knowing what happens between the browser's request and your controller makes
 the rest of ZiraPHP easy to place. Here's the whole journey.
 
+## Request and response
+
+<FrameworkDiagram kind='lifecycle' />
+
 ## 1. The entry point
 
 Every request starts at `public/index.php`:
