@@ -26,20 +26,48 @@ throw new HttpException(429, 'Slow down.', ['Retry-After' => '30']);
 ```
 
 The message of an `HttpException` is shown to users, so write it for them.
-Any other exception is a `500 Internal Server Error`, and its message is only
+Any other exception is a `500 Internal Server Error`, unless it is
+[mapped to a status](#statuses-for-other-exceptions), and its message is only
 shown in debug mode.
 
 Some errors happen without you throwing anything: an unknown URL is a 404,
 a wrong method is a 405, and a missing CSRF token is a 403.
 
-::: warning findOrFail() is a 500
-In 0.1, a model's `findOrFail()` throws `ModelNotFoundException`, which isn't
-an HTTP error, so it becomes a 500. In a controller, turn a missing row into
-a 404 yourself:
+## Statuses for other exceptions
+
+A model's `findOrFail()`, `firstOrFail()` and `refresh()` throw
+`ModelNotFoundException` when there is no row, and the error handler answers
+it with a `404 Not Found`:
+
+```php
+$post = Post::findOrFail($id); // no such post: 404 Not Found
+```
+
+Users see only the title, "Not Found", because the exception's message names
+your model class. To show your own message, throw an `HttpException` instead:
 
 ```php
 $post = Post::find($id) ?? throw new HttpException(404, 'No post with that id.');
 ```
+
+Map your own exception classes to statuses with `statuses` in
+`config/errors.php`. Subclasses match too, and the statuses must be from 400
+to 599:
+
+```php
+// config/errors.php
+return [
+    'statuses' => [
+        App\Exception\BookingConflict::class => 409,
+    ],
+];
+```
+
+A mapped exception gets the status's standard title, like "Conflict", and its
+message is only shown in debug mode. Statuses below 500 aren't logged.
+
+::: info
+This needs `ziraphp/error-handler` 0.2. In 0.1, `findOrFail()` gives a 500.
 :::
 
 ## Custom error pages
@@ -100,6 +128,7 @@ return [
     'json_paths' => ['/api/'],  // always answer these paths with JSON
     'templates' => 'errors',    // template directory for production pages; false for built-in pages
     'dont_report' => [],        // exception classes that are never logged
+    'statuses' => [],           // exception class => status, added to the defaults
 ];
 ```
 

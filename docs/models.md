@@ -49,7 +49,7 @@ The `@property` lines describe the columns for your editor and PHPStan.
 ```php
 $posts = Post::all();
 $post = Post::find(1);               // or null
-$post = Post::findOrFail(1);         // or a ModelNotFoundException
+$post = Post::findOrFail(1);         // or a 404 Not Found
 
 $posts = Post::where('published', true)
     ->orderByDesc('published_at')

@@ -134,8 +134,10 @@ throw new HttpException(429, 'Slow down.', ['Retry-After' => '30']);
 ```
 
 The [error handler](./errors) turns it into an HTML page, or JSON for API
-requests. A common use is a row that doesn't exist:
+requests. For a row that doesn't exist, `findOrFail()` already answers with a
+404; throw an `HttpException` yourself when you want your own message:
 
 ```php
+$post = Post::findOrFail($id);
 $post = Post::find($id) ?? throw new HttpException(404, 'No post with that id.');
 ```
