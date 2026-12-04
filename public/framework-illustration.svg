@@ -30,7 +30,7 @@
     <path d="M320 100 453 177 320 254 187 177z" fill="url(#red)" stroke="#ffaca1" stroke-width="2"/>
     <path d="M187 177v52l133 77v-52z" fill="#a72b3b" stroke="#fa8178" stroke-width="2" stroke-linejoin="round"/>
     <path d="M320 254v52l133-77v-52z" fill="url(#face)" stroke="#fa8178" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M12 18 54 11 51 20 26 43 53 37 49 46 11 54 14 44 39 21 12 26Z" transform="matrix(1.65 -.95 1.65 .95 214.4 177)" fill="#fff1e9" opacity=".96"/>
+    <path d="M16.6 10H47.4L54 16.5C53.3 24.9 48.7 33.7 42.5 39.8C36.2 46.3 28 46.1 22.2 39.9C21.4 41.4 20.7 43 20 44.6H44.5V37H54V47.6L47.4 54H16.6L10 47.6C10.7 39.3 15.4 30.5 21.5 24.3C27.8 17.8 36 17.9 41.8 24.2C42.6 22.7 43.3 21.1 44 19.5H19.5V27.1H10V16.5ZM35.15 32A3.15 3.15 0 1 0 28.85 32A3.15 3.15 0 1 0 35.15 32Z" transform="matrix(1.65 -.95 1.65 .95 214.4 177)" fill="#fff1e9" fill-rule="evenodd"/>
     <g stroke="#ffaa9f" stroke-opacity=".65" stroke-linecap="round" stroke-linejoin="round">
       <path d="M188 211h-52l-40 23H52 M454 202h41l34-20h59 M468 319h39l31 19h50 M172 315h-36l-39 23H52" stroke-dasharray="4 7"/>
       <circle cx="51" cy="234" r="4" fill="#ff7669"/><circle cx="589" cy="182" r="4" fill="#ff7669"/>
