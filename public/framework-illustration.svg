@@ -30,7 +30,7 @@
     <path d="M320 100 453 177 320 254 187 177z" fill="url(#red)" stroke="#ffaca1" stroke-width="2"/>
     <path d="M187 177v52l133 77v-52z" fill="#a72b3b" stroke="#fa8178" stroke-width="2" stroke-linejoin="round"/>
     <path d="M320 254v52l133-77v-52z" fill="url(#face)" stroke="#fa8178" stroke-width="2" stroke-linejoin="round"/>
-    <path d="m264 161 56-32 56 32-20 12-53 5 29 17-15 9-56-32 19-11 54-6-28-16" fill="#fff1e9" opacity=".96"/>
+    <path d="M12 18 54 11 51 20 26 43 53 37 49 46 11 54 14 44 39 21 12 26Z" transform="matrix(1.65 -.95 1.65 .95 214.4 177)" fill="#fff1e9" opacity=".96"/>
     <g stroke="#ffaa9f" stroke-opacity=".65" stroke-linecap="round" stroke-linejoin="round">
       <path d="M188 211h-52l-40 23H52 M454 202h41l34-20h59 M468 319h39l31 19h50 M172 315h-36l-39 23H52" stroke-dasharray="4 7"/>
       <circle cx="51" cy="234" r="4" fill="#ff7669"/><circle cx="589" cy="182" r="4" fill="#ff7669"/>
